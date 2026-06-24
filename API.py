@@ -47,6 +47,10 @@ def predict(data: HealthData):
 
     prediction = model.predict(values)
 
+    if prediction[0]==0:
+        mes="fat"
+    elif prediction[0]==1:
+        mes="healthy"
     return {
-        "prediction": int(prediction[0])
+        "prediction": mes
     }
