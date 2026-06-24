@@ -22,6 +22,10 @@ class HealthData(BaseModel):
     Water_Intake_Liters:float
     Diet_Type:int
 
+@app.get("/")
+def home():
+    return {"message": "Health Prediction API is running"}
+
 @app.post("/predict")
 def predict(data: HealthData):
 
