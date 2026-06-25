@@ -6,7 +6,7 @@ app=FastAPI()
 
 model=joblib.load("health_model.pkl")
 
-knnmodel=joblib.load("fit_knn.pkl")
+
 
 class HealthData(BaseModel):
 
@@ -58,26 +58,3 @@ def predict(data: HealthData):
         "prediction": mes
     }
 
-class KNNdata(BaseModel):
-
-    age:int
-    hours:int
-   
-@app.get("/fit")
-def home():
-    return {
-        "message":"knn model is running"
-    }
-
-@app.post("/knnpredict")
-def predict(data:KNNdata):
-    values1=[
-        [data.age,
-         data.hours]
-    ]
-
-    knnprediction=knnmodel.predict(values1)
-
-    return {
-        "message":knnprediction
-    }
